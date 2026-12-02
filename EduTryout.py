@@ -83,8 +83,8 @@ def jeda():
     input("\nTekan ENTER untuk melanjutkan...")
 
 
-def input_teks(teks, boleh_batal=False):
-    """Meminta teks yang wajib diisi."""
+def input_teks(teks, boleh_batal=False, boleh_kosong=False):
+    """Meminta input teks dengan pilihan wajib atau opsional."""
     while True:
         data = input(teks).strip()
 
@@ -92,6 +92,8 @@ def input_teks(teks, boleh_batal=False):
             return None
         elif data:
             return data
+        elif boleh_kosong:
+            return None
 
         print("Input tidak boleh kosong. Silakan isi kembali.")
 
@@ -797,13 +799,11 @@ def tambah_paket(id_pengajar):
         print("Penambahan paket dibatalkan.")
         return
 
-    deskripsi = input_teks("Deskripsi paket (opsional): ", False)
-    if deskripsi is None:
-        print("Penambahan paket dibatalkan.")
-        return
-
-    if deskripsi.strip() == "":
-        deskripsi = None
+    deskripsi = input_teks(
+        "Deskripsi paket (opsional): ",
+        boleh_batal=True,
+        boleh_kosong=True
+    )
 
     print("Masukkan harga tanpa titik atau tulisan Rp (contoh: 30000).")
     harga = input_harga("Harga paket      : ", True)
