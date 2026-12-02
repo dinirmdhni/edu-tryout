@@ -797,10 +797,13 @@ def tambah_paket(id_pengajar):
         print("Penambahan paket dibatalkan.")
         return
 
-    deskripsi = input_teks("Deskripsi paket  : ", True)
+    deskripsi = input_teks("Deskripsi paket (opsional): ", False)
     if deskripsi is None:
         print("Penambahan paket dibatalkan.")
         return
+
+    if deskripsi.strip() == "":
+        deskripsi = None
 
     print("Masukkan harga tanpa titik atau tulisan Rp (contoh: 30000).")
     harga = input_harga("Harga paket      : ", True)
