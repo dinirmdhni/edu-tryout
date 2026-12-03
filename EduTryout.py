@@ -551,22 +551,23 @@ def kerjakan_tryout(id_pengguna):
         print("Pendaftaran tidak ditemukan atau belum dapat dikerjakan.")
         return
 
-    # Mencegah pengerjaan ulang pada pendaftaran yang sama.
+    # Mencegah pengerjaan baru jika masih ada tryout yang berlangsung.
     pengerjaan_lama = jalankan_query(
         """
         SELECT id_pengerjaan
         FROM pengerjaan_tryout
         WHERE id_pendaftaran = %s
+            AND status_pengerjaan = 'Sedang Berlangsung'
         """,
         (id_pendaftaran,),
         True
-    )
-
+   )
+    
     if pengerjaan_lama is None:
         return
 
     if pengerjaan_lama:
-        print("Pengerjaan untuk pendaftaran ini sudah pernah dibuat.")
+        print("Kamu masih memiliki pengerjaan tryout yang belum selesai.")
         return
 
     id_paket = pilihan[1]
